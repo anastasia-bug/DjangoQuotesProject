@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Новая цитата{% endblock %}
+
+{% block content %}
+
+<h1>Добавить цитату</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <p>
+            {{ form.source.label_tag }}<br>
+            {{ form.source }}<br>
+            {% for error in form.source.errors %}
+                <span style="color:red;">❗ {{ error }}</span><br>
+            {% endfor %}
+        </p>
+
+        <p>
+            {{ form.weight.label_tag }}<br>
+            {{ form.weight }}<br>
+            {% for error in form.weight.errors %}
+                <span style="color:red;">❗ {{ error }}</span><br>
+            {% endfor %}
+        </p>
+
+        <p>
+            {{ form.text.label_tag }}<br>
+            {{ form.text }}<br>
+            {% for error in form.text.errors %}
+                <span style="color:red;">❗ {{ error }}</span><br>
+            {% endfor %}
+        </p>
+
+        <button type="submit">Сохранить</button>
+    </form>
+
+</body>
+</html>
+
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Список цитат{% endblock %}
+
+{% block content %}
+    {% if messages %}
+        <ul>
+            {% for message in messages %}
+            <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <style>
+        .form-row {
+            display: flex;
+            gap: 10px;    
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+    </style>
+
+
+    <h1>Список цитат</h1>
+
+    
+    <form method="get" style="text-align:end;">
+        <div class="form-row">
+        <label>Сортировать по:
+            <select name="sort">
+                <option value="views" {% if request.GET.sort == "views" %}selected{% endif %}>Просмотры</option>
+                <option value="likes" {% if request.GET.sort == "likes" %}selected{% endif %}>Лайки</option>
+                <option value="dislikes" {% if request.GET.sort == "dislikes" %}selected{% endif %}>Дизлайки</option>
+                <option value="source__name" {% if request.GET.sort == "source__name" %}selected{% endif %}>Источник</option>
+                <option value="text" {% if request.GET.sort == "text" %}selected{% endif %}>Содержание</option>
+            </select>
+        </label>
+
+        <label>Порядок:
+            <select name="order">
+                <option value="asc" {% if request.GET.order == "asc" %}selected{% endif %}>По возрастанию</option>
+                <option value="desc" {% if request.GET.order == "desc" %}selected{% endif %}>По убыванию</option>
+            </select>
+        </label>
+
+        <label>Количество:
+            <select name="limit">
+                <option value="10" {% if request.GET.limit == "10" %}selected{% endif %}>10</option>
+                <option value="20" {% if request.GET.limit == "20" %}selected{% endif %}>20</option>
+                <option value="50" {% if request.GET.limit == "50" %}selected{% endif %}>50</option>
+                <option value="100" {% if request.GET.limit == "100" %}selected{% endif %}>100</option>
+                <option value="9999" {% if request.GET.limit == "9999" %}selected{% endif %}>Все</option>
+            </select>
+        </label>
+
+    </div>
+
+        <div class="form-row">
+        <label>Источник:
+            <select name="source">
+                <option value="">Все</option>
+                {% for src in sources %}
+                    <option value="{{ src.id }}" {% if request.GET.source == src.id|stringformat:"s" %}selected{% endif %}>{{ src.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>Тип источника:
+            <select name="source_type">
+                <option value="">Все</option>
+                <option value="book" {% if request.GET.source_type == "book" %}selected{% endif %}>Книга</option>
+                <option value="movie" {% if request.GET.source_type == "movie" %}selected{% endif %}>Фильм</option>
+                <option value="series" {% if request.GET.source_type == "person" %}selected{% endif %}>Сериал</option>
+            </select>
+        </label>
+    </div>
+        
+    <div class="form-row">
+        <label>Лайков от:
+            <input type="number" name="min_likes" value="{{ request.GET.min_likes }}" style="width: 50px;">
+        </label>
+
+        <label>Дизлайков от:
+            <input type="number" name="min_dislikes" value="{{ request.GET.min_dislikes }}" style="width: 50px;">
+        </label>
+
+        <label>Просмотров от:
+            <input type="number" name="min_views" value="{{ request.GET.min_views }}" style="width: 50px;">
+        </label>
+
+    </div>
+
+        <div class="form-row">
+        <label>Содержимое цитаты:
+            <input type="text" name="query" value="{{ request.GET.query }}">
+        </label>
+    </div>
+        
+        <button type="submit">Применить</button>
+    </form>
+
+    <ol>
+        {% for quote in quotes %}
+        <li style="margin-bottom: 30px;">
+            <p>«{{ quote.text|linebreaksbr }}» — {{ quote.source }} </p>
+            <p>👁️ {{ quote.views }} | 👍 {{quote.likes}} 👎 {{quote.dislikes}}  </p>
+        </li>
+        {% endfor %}
+    </ol>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Случайная цитата{% endblock %}
+
+{% block content %}
+
+    {% if quote %}
+        <blockquote>
+            <p>«{{ quote.text }}»</p>
+            <p>— {{ quote.source }}</p>
+            <p>👁️ {{ quote.views }}</p>
+
+            <form method="post" action="">
+                {% csrf_token %}
+                <button id="like-btn"
+                        type="button"
+                        class="{% if user_vote == 'like' %}active{% endif %}"
+                        onclick="vote('like')">
+                    👍 <span id="like-count">{{ quote.likes }}</span>
+                </button>
+                {% csrf_token %}
+                <button id="dislike-btn"
+                        type="button"
+                        class="{% if user_vote == 'dislike' %}active{% endif %}"
+                        onclick="vote('dislike')">
+                    👎 <span id="dislike-count">{{ quote.dislikes }}</span>
+                </button>
+            </form>
+        </blockquote>
+
+        <script>
+            function vote(type) {
+                fetch("{% url 'vote_quote' quote.id %}", {
+                    method: "POST",
+                    headers: {
+                        "X-CSRFToken": "{{ csrf_token }}",
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({vote: type})
+                })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("like-count").textContent = data.likes;
+                    document.getElementById("dislike-count").textContent = data.dislikes;
+
+                    document.getElementById("like-btn").classList.remove("active");
+                    document.getElementById("dislike-btn").classList.remove("active");
+
+                    if (data.user_vote === "like") {
+                        document.getElementById("like-btn").classList.add("active");
+                    } else if (data.user_vote === "dislike") {
+                        document.getElementById("dislike-btn").classList.add("active");
+                    }
+                });
+            }
+        </script>
+    {% else %}
+        <p>Не удалось загрузить цитату.</p>
+    {% endif %}
+
+{% endblock %}

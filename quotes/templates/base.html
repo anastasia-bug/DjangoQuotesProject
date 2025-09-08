@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Цитаты{% endblock %}</title>
+    <style>
+        button.active {
+            background-color: #4caf50; 
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div style="max-width: 650px; margin: 0 auto; padding: 0 15px;">
+
+    <div style="text-align: center;">
+    <nav>
+        <a href="{% url 'random_quote' %}">🎲 Случайная цитата</a> |
+        <a href="{% url 'add_quote' %}">➕ Добавить цитату</a> |
+        <a href="{% url 'quotes_list' %}">🔥 Топ-10 цитат</a>
+    </nav>
+    </div>
+    <hr>
+
+       {% block content %}
+        {% endblock %} 
+    </div>
+
+</body>
+</html>
